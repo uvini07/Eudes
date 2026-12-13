@@ -72,7 +72,7 @@ export default function Hero() {
         className="h-glow pointer-events-none absolute left-1/2 top-[46%] -z-10 size-[min(1100px,140vw)] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgb(255_208_0/0.16)_0%,rgb(255_208_0/0.05)_35%,transparent_65%)]"
       />
 
-      <header className="h-nav mx-auto flex w-full max-w-6xl items-center justify-between px-6 py-6">
+      <header className="h-nav absolute inset-x-0 top-0 z-10 mx-auto flex w-full max-w-6xl items-center justify-between px-6 py-6">
         <a href="#" className="ml-1 mr-8 shrink-0 text-lg text-volt sm:ml-2 sm:text-xl" aria-label="Eudes, início"><span className="logo-stretch origin-left">EUDES</span></a>
         <nav className="flex min-w-0 items-center gap-3 text-sm font-semibold sm:gap-6">
           <a href="#servicos" className="hidden text-white/70 hover:text-white sm:inline">Serviços</a>
@@ -84,7 +84,7 @@ export default function Hero() {
         </nav>
       </header>
 
-      <div className="flex flex-1 flex-col items-center justify-center px-6 pb-16 pt-6 text-center">
+      <div className="flex flex-1 flex-col items-center justify-center px-6 py-28 text-center">
         <h1 className="h-title wide text-volt text-[clamp(3.2rem,12.5vw,9rem)] font-black leading-[0.9] tracking-tight [text-shadow:0_0_60px_rgb(255_208_0/0.18)]">
           <span className="logo-stretch">EUDES</span>
         </h1>
@@ -133,7 +133,7 @@ export default function Hero() {
         </ul>
       </div>
 
-      <a href="#servicos" aria-label="Rolar para os serviços" className="h-scroll mx-auto mb-6 hidden text-white/40 hover:text-volt sm:block">
+      <a href="#servicos" aria-label="Rolar para os serviços" className="h-scroll absolute bottom-6 left-1/2 hidden -translate-x-1/2 text-white/40 hover:text-volt sm:block">
         <ChevronDown size={26} className="animate-bounce motion-reduce:animate-none" aria-hidden="true" />
       </a>
     </section>
