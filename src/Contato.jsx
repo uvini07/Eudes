@@ -20,12 +20,12 @@ export default function Contato() {
 
   return (
     <>
-      <section id="contato" className="bg-volt px-6 py-24 text-ink sm:py-28">
+      <section id="contato" className="bg-volt px-6 py-24 text-preto sm:py-28">
         <div className="mx-auto max-w-4xl text-center">
           <h2 className="wide text-[clamp(2rem,6vw,3.75rem)] font-black leading-[0.95]">
             Deu problema?<br />Chama o Eudes.
           </h2>
-          <p className="mx-auto mt-6 max-w-md text-lg font-medium text-ink/75">
+          <p className="mx-auto mt-6 max-w-md text-lg font-medium text-preto/75">
             Me conta o que está acontecendo pelo WhatsApp e eu te passo o orçamento.
           </p>
           <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row sm:gap-6">
@@ -33,7 +33,7 @@ export default function Contato() {
               href={WHATSAPP}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex w-full max-w-sm items-center justify-center gap-2.5 whitespace-nowrap rounded-md bg-[#25D366] px-6 sm:px-8 py-4 font-bold text-ink shadow-[0_3px_0_rgb(0_0_0/0.3)] hover:bg-[#2ee07a] transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink sm:w-auto"
+              className="inline-flex w-full max-w-sm items-center justify-center gap-2.5 whitespace-nowrap rounded-md bg-[#25D366] px-6 sm:px-8 py-4 font-bold text-preto shadow-[0_3px_0_rgb(0_0_0/0.3)] hover:bg-[#2ee07a] transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink sm:w-auto"
             >
               <WhatsIcon size={22} /> Chamar no WhatsApp
             </a>
@@ -61,7 +61,7 @@ export default function Contato() {
         aria-label="Chamar o Eudes no WhatsApp"
         tabIndex={mostrar ? 0 : -1}
         aria-hidden={!mostrar}
-        className={`fixed bottom-5 right-5 z-50 grid size-14 place-items-center rounded-full bg-volt text-ink ring-2 ring-ink shadow-lg shadow-black/40 transition-[transform,opacity] duration-300 hover:scale-105 ${mostrar ? 'opacity-100' : 'pointer-events-none translate-y-4 opacity-0'} focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white`}
+        className={`fixed bottom-5 right-5 z-50 grid size-14 place-items-center rounded-full bg-volt text-preto ring-2 ring-ink shadow-lg shadow-black/40 transition-[transform,opacity] duration-300 hover:scale-105 ${mostrar ? 'opacity-100' : 'pointer-events-none translate-y-4 opacity-0'} focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white`}
       >
         <WhatsIcon size={28} />
       </a>

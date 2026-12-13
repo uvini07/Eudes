@@ -4,6 +4,7 @@ import { useGSAP } from '@gsap/react'
 import { CATEGORIAS } from './servicos.js'
 import { linkZap } from './contato.js'
 import WhatsIcon from './WhatsIcon.jsx'
+import Abas from './Abas.jsx'
 
 gsap.registerPlugin(useGSAP)
 
@@ -35,21 +36,57 @@ function Opcao({ item, marcado, onToggle }) {
       .fromTo('.o-cartao', { borderColor: 'rgba(255,248,214,1)' }, { borderColor: 'rgba(255,208,0,0.6)', duration: 0.5, clearProps: 'borderColor' }, 0)
   })
 
-  // Desmarcar: a luz apaga. O raio pisca falhando, encolhe e some numa
-  // faísca fraca, como lâmpada queimando.
+  // Desmarcar: a energia acaba. A caixa falha piscando, o amarelo escorre
+  // para baixo e esfria, o raio racha em dois pedaços que caem, sobra uma
+  // brasa e uma fumacinha sobe.
   const apagar = contextSafe(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    gsap.killTweensOf('.o-apaga, .o-caco, .o-brasa, .o-fumaca, .o-caixa')
     gsap.timeline()
-      .set('.o-apaga', { autoAlpha: 1, scale: 1 })
-      .to('.o-apaga', { autoAlpha: 0.25, duration: 0.05, ease: 'none' })
-      .to('.o-apaga', { autoAlpha: 0.9, duration: 0.04, ease: 'none' })
-      .to('.o-apaga', { autoAlpha: 0.15, duration: 0.06, ease: 'none' })
-      .to('.o-apaga', { autoAlpha: 0.6, duration: 0.04, ease: 'none' })
-      .to('.o-apaga', { autoAlpha: 0, scale: 0.55, duration: 0.28, ease: 'power2.in' })
-      .fromTo('.o-caixa', { scale: 0.88 }, { scale: 1, duration: 0.35, ease: 'back.out(2.5)' }, 0.2)
+      // 1. falha: pisca irregular e treme, como mau contato
+      .set('.o-apaga', { autoAlpha: 1, clipPath: 'inset(0% 0 0 0)', backgroundColor: '#ffd000', color: '#0a0a0a' })
+      .to('.o-apaga', { autoAlpha: 0.2, duration: 0.04, ease: 'none' })
+      .to('.o-apaga', { autoAlpha: 1, duration: 0.03, ease: 'none' })
+      .to('.o-apaga', { autoAlpha: 0.35, duration: 0.07, ease: 'none' })
+      .to('.o-apaga', { autoAlpha: 0.95, duration: 0.03, ease: 'none' })
+      .to('.o-caixa', { x: -1.5, duration: 0.025, repeat: 7, yoyo: true, ease: 'none' }, 0)
+      .fromTo('.o-cartao',
+        { borderColor: 'rgba(255,208,0,0.9)' },
+        { borderColor: 'rgba(255,255,255,0.1)', duration: 0.45, ease: 'steps(5)', clearProps: 'borderColor' }, 0)
+      // 2. o amarelo escorre para baixo e esfria para laranja queimado
+      .to('.o-apaga', {
+        clipPath: 'inset(100% 0 0 0)',
+        backgroundColor: '#b35a00',
+        color: '#3a1d00',
+        duration: 0.34,
+        ease: 'power2.in',
+      }, 0.2)
+      .set('.o-apaga', { autoAlpha: 0 })
+      // 3. o raio racha: duas metades cinzas se separam e caem
+      .fromTo('.o-caco-a',
+        { autoAlpha: 1, x: 0, y: 0, rotation: 0 },
+        { x: -5, y: 9, rotation: -28, autoAlpha: 0, duration: 0.5, ease: 'power2.in' }, 0.3)
+      .fromTo('.o-caco-b',
+        { autoAlpha: 1, x: 0, y: 0, rotation: 0 },
+        { x: 5, y: 12, rotation: 24, autoAlpha: 0, duration: 0.55, ease: 'power2.in' }, 0.3)
+      // 4. a caixa "assenta" vazia
+      .fromTo('.o-caixa', { scale: 0.86 }, { scale: 1, x: 0, duration: 0.4, ease: 'back.out(2.5)' }, 0.5)
+      // 5. uma brasa cai e se apaga
+      .fromTo('.o-brasa',
+        { autoAlpha: 1, y: 0, scale: 1 },
+        { autoAlpha: 0, y: 16, scale: 0.3, duration: 0.6, ease: 'power1.in' }, 0.42)
+      // 6. fumaça sobe em curva
       .fromTo('.o-fumaca',
-        { autoAlpha: 0.7, y: 0, scale: 0.6 },
-        { autoAlpha: 0, y: -14, scale: 1.4, duration: 0.6, ease: 'power1.out', stagger: 0.08 }, 0.22)
+        { autoAlpha: 0.6, y: 0, x: 0, scale: 0.5 },
+        {
+          autoAlpha: 0,
+          y: -18,
+          x: (i) => [-4, 3, -2][i],
+          scale: 1.6,
+          duration: 0.8,
+          ease: 'power1.out',
+          stagger: 0.09,
+        }, 0.5)
   })
 
   const Icone = item.icon
@@ -58,7 +95,7 @@ function Opcao({ item, marcado, onToggle }) {
     <label
       ref={ref}
       className={`o-cartao group flex cursor-pointer items-center gap-4 rounded-xl border p-4 transition-colors sm:p-5 ${
-        marcado ? 'border-volt/60 bg-volt/[0.06]' : 'border-white/10 bg-white/[0.02] hover:border-white/25'
+        marcado ? 'glass border-volt/60' : 'glass border-white/10 hover:border-white/25'
       }`}
     >
       <input
@@ -86,14 +123,21 @@ function Opcao({ item, marcado, onToggle }) {
         ))}
         <span
           className={`o-caixa relative grid size-9 place-items-center rounded-lg border-2 transition-colors ${
-            marcado ? 'border-volt bg-volt text-ink' : 'border-white/30 bg-transparent text-transparent group-hover:border-white/60'
+            marcado ? 'border-volt bg-volt text-preto' : 'border-white/30 bg-transparent text-transparent group-hover:border-white/60'
           }`}
         >
           <Raio className="h-5 w-3.5" />
-          {/* camada usada só na animação de desmarcar */}
-          <span aria-hidden="true" className="o-apaga pointer-events-none absolute -inset-0.5 grid place-items-center rounded-lg bg-volt text-ink opacity-0">
+          {/* camadas usadas só na animação de desmarcar */}
+          <span aria-hidden="true" className="o-apaga pointer-events-none absolute -inset-0.5 grid place-items-center rounded-lg bg-volt text-preto opacity-0">
             <Raio className="h-5 w-3.5" />
           </span>
+          <span aria-hidden="true" className="o-caco o-caco-a pointer-events-none absolute inset-0 grid place-items-center text-white/50 opacity-0 [clip-path:polygon(0_0,100%_0,100%_42%,0_58%)]">
+            <Raio className="h-5 w-3.5" />
+          </span>
+          <span aria-hidden="true" className="o-caco o-caco-b pointer-events-none absolute inset-0 grid place-items-center text-white/50 opacity-0 [clip-path:polygon(0_58%,100%_42%,100%_100%,0_100%)]">
+            <Raio className="h-5 w-3.5" />
+          </span>
+          <span aria-hidden="true" className="o-brasa pointer-events-none absolute left-1/2 top-1/2 -ml-[3px] size-1.5 rounded-full bg-[#ff9a1f] opacity-0 shadow-[0_0_6px_2px_rgb(255_140_0/0.7)]" />
         </span>
         {[-7, 0, 7].map((x) => (
           <span
@@ -171,27 +215,24 @@ export default function Orcamento() {
 
           <div className="mt-10 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
             <p className="font-bold">Quais serviços você precisa?</p>
-            <div role="tablist" aria-label="Categoria de serviço" className="inline-flex rounded-full border border-white/15 p-1">
-              {CATEGORIAS.map((c) => (
-                <button
-                  key={c.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={cat === c.id}
-                  onClick={() => setCat(c.id)}
-                  className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-bold transition-colors sm:px-5 ${
-                    cat === c.id ? 'bg-volt text-ink' : 'text-white/70 hover:text-white'
-                  }`}
-                >
-                  {c.id === 'eletrica' ? 'Serviços elétricos' : 'Ar-condicionado'}
-                  {contagem(c) > 0 && (
-                    <span className={`grid size-5 place-items-center rounded-full text-xs tabular-nums ${cat === c.id ? 'bg-ink text-volt' : 'bg-volt text-ink'}`}>
-                      {contagem(c)}
-                    </span>
-                  )}
-                </button>
-              ))}
-            </div>
+            <Abas
+              rotulo="Categoria de serviço"
+              valor={cat}
+              onChange={setCat}
+              opcoes={CATEGORIAS.map((c) => ({
+                id: c.id,
+                rotulo: (
+                  <>
+                    {c.id === 'eletrica' ? 'Serviços elétricos' : 'Ar-condicionado'}
+                    {contagem(c) > 0 && (
+                      <span className={`grid size-5 place-items-center rounded-full text-xs tabular-nums transition-colors duration-300 ${cat === c.id ? 'bg-preto text-volt' : 'bg-volt text-preto'}`}>
+                        {contagem(c)}
+                      </span>
+                    )}
+                  </>
+                ),
+              }))}
+            />
           </div>
 
           <fieldset className="mt-6">
@@ -216,7 +257,7 @@ export default function Orcamento() {
             </p>
             <button
               type="submit"
-              className="inline-flex w-full items-center justify-center gap-2.5 rounded-md bg-volt px-8 py-4 font-bold text-ink shadow-[0_0_40px_rgb(255_208_0/0.2)] transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:w-auto"
+              className="inline-flex w-full items-center justify-center gap-2.5 rounded-md bg-volt px-8 py-4 font-bold text-preto shadow-[0_0_40px_rgb(255_208_0/0.2)] transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:w-auto"
             >
               <WhatsIcon size={22} /> Enviar no WhatsApp
             </button>

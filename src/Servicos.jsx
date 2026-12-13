@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { CATEGORIAS } from './servicos.js'
+import Abas from './Abas.jsx'
 
 const pad = (n) => String(n).padStart(2, '0')
 
@@ -66,14 +67,14 @@ function Carrossel({ itens, categoria }) {
                 onClick={() => !frente && ir(i)}
                 style={estilo(off)}
                 className={`pointer-events-auto absolute left-1/2 top-0 flex h-full w-[82%] max-w-[380px] flex-col rounded-2xl border p-6 transition-[transform,filter,opacity] duration-500 ease-[cubic-bezier(.22,.8,.24,1)] motion-reduce:transition-none sm:p-8 ${
-                  frente ? 'border-volt/60 bg-[#141414]' : 'cursor-pointer border-white/10 bg-[#121212]'
+                  frente ? 'glass border-volt/50' : 'glass cursor-pointer border-white/10'
                 }`}
               >
                 <div className="flex items-start justify-between">
-                  <span className="grid size-14 place-items-center rounded-xl bg-volt text-ink">
+                  <span className="grid size-14 place-items-center rounded-xl bg-volt text-preto">
                     <Icone size={28} strokeWidth={2.2} aria-hidden="true" />
                   </span>
-                  <span className="wide text-3xl font-black text-white/15 tabular-nums">{pad(i + 1)}</span>
+                  <span className="wide text-3xl font-black text-volt tabular-nums">{pad(i + 1)}</span>
                 </div>
                 <h3 className="mt-auto text-xl font-bold leading-tight sm:text-2xl">{item.titulo}</h3>
                 <p className="mt-3 text-[15px] leading-relaxed text-white/65 sm:text-base">{item.texto}</p>
@@ -119,22 +120,13 @@ export default function Servicos() {
         <p className="text-sm font-semibold uppercase tracking-[0.35em] text-volt">Serviços</p>
         <h2 className="wide mt-4 text-[clamp(2rem,6vw,3.5rem)] font-black leading-none">O que eu faço</h2>
 
-        <div role="tablist" aria-label="Tipo de serviço" className="mx-auto mt-10 inline-flex rounded-full border border-white/15 p-1">
-          {CATEGORIAS.map((c) => (
-            <button
-              key={c.id}
-              role="tab"
-              type="button"
-              aria-selected={cat === c.id}
-              onClick={() => setCat(c.id)}
-              className={`rounded-full px-5 py-2.5 text-sm font-bold transition-colors sm:px-7 ${
-                cat === c.id ? 'bg-volt text-ink' : 'text-white/70 hover:text-white'
-              }`}
-            >
-              {c.nome}
-            </button>
-          ))}
-        </div>
+        <Abas
+          className="mx-auto mt-10"
+          rotulo="Tipo de serviço"
+          valor={cat}
+          onChange={setCat}
+          opcoes={CATEGORIAS.map((c) => ({ id: c.id, rotulo: c.nome }))}
+        />
         <p className="mt-5 text-white/55">{ativa.titulo}</p>
       </div>
 

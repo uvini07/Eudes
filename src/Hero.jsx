@@ -2,6 +2,7 @@ import { useRef } from 'react'
 import gsap from 'gsap'
 import { useGSAP } from '@gsap/react'
 import { Phone, Award, Zap, AirVent, ShieldCheck, ChevronDown } from 'lucide-react'
+import BotaoTema from './BotaoTema.jsx'
 import WhatsIcon from './WhatsIcon.jsx'
 import Choques from './Choques.jsx'
 import { loaderPronto } from './sinalLoader.js'
@@ -63,7 +64,7 @@ export default function Hero() {
   })
 
   return (
-    <section ref={root} className="relative isolate flex min-h-svh flex-col overflow-hidden">
+    <section ref={root} className="relative isolate flex min-h-svh flex-col overflow-clip">
       {/* fundo: choques elétricos nas laterais + brilho que acende com o raio */}
       <Choques className="pointer-events-none absolute inset-0 -z-10 size-full [mask-image:radial-gradient(ellipse_at_center,transparent_10%,black_48%)]" />
       <div
@@ -73,12 +74,13 @@ export default function Hero() {
 
       <header className="h-nav mx-auto flex w-full max-w-6xl items-center justify-between px-6 py-6">
         <a href="#" className="ml-1 mr-8 shrink-0 text-lg text-volt sm:ml-2 sm:text-xl" aria-label="Eudes, início"><span className="logo-stretch origin-left">EUDES</span></a>
-        <nav className="flex min-w-0 items-center gap-6 text-sm font-semibold">
+        <nav className="flex min-w-0 items-center gap-3 text-sm font-semibold sm:gap-6">
           <a href="#servicos" className="hidden text-white/70 hover:text-white sm:inline">Serviços</a>
           <a href="#contato" className="hidden text-white/70 hover:text-white sm:inline">Contato</a>
           <a href={TEL_LINK} className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-white/15 px-3 py-2 text-xs tabular-nums sm:gap-2 sm:px-4 sm:text-sm hover:border-volt hover:text-volt">
             <Phone size={15} aria-hidden="true" /> {TELEFONE}
           </a>
+          <BotaoTema />
         </nav>
       </header>
 
@@ -110,7 +112,7 @@ export default function Hero() {
             rel="noopener noreferrer"
             onMouseEnter={flicker}
             onFocus={flicker}
-            className="inline-flex w-full items-center justify-center gap-2.5 whitespace-nowrap rounded-md bg-volt px-6 py-4 text-base sm:px-8 font-bold text-ink shadow-[0_0_40px_rgb(255_208_0/0.25)] transition-[transform,box-shadow] duration-150 hover:-translate-y-0.5 hover:shadow-[0_0_56px_rgb(255_208_0/0.4)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white active:translate-y-0 sm:w-auto"
+            className="inline-flex w-full items-center justify-center gap-2.5 whitespace-nowrap rounded-md bg-volt px-6 py-4 text-base sm:px-8 font-bold text-preto shadow-[0_0_40px_rgb(255_208_0/0.25)] transition-[transform,box-shadow] duration-150 hover:-translate-y-0.5 hover:shadow-[0_0_56px_rgb(255_208_0/0.4)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white active:translate-y-0 sm:w-auto"
           >
             <WhatsIcon size={22} /> Chamar no WhatsApp
           </a>
