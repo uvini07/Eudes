@@ -1,0 +1,53 @@
+import { Phone } from 'lucide-react'
+import WhatsIcon from './WhatsIcon.jsx'
+import { TELEFONE, TEL_LINK, WHATSAPP } from './contato.js'
+
+export default function Contato() {
+  return (
+    <>
+      <section id="contato" className="bg-volt px-6 py-24 text-ink sm:py-28">
+        <div className="mx-auto max-w-4xl text-center">
+          <h2 className="wide text-[clamp(2rem,6vw,3.75rem)] font-black leading-[0.95]">
+            Deu problema?<br />Chama o Eudes.
+          </h2>
+          <p className="mx-auto mt-6 max-w-md text-lg font-medium text-ink/75">
+            Me conta o que está acontecendo pelo WhatsApp e eu te passo o orçamento.
+          </p>
+          <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row sm:gap-6">
+            <a
+              href={WHATSAPP}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex w-full max-w-sm items-center justify-center gap-2.5 rounded-md bg-[#25D366] px-8 py-4 font-bold text-ink shadow-[0_3px_0_rgb(0_0_0/0.3)] hover:bg-[#2ee07a] transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink sm:w-auto"
+            >
+              <WhatsIcon size={22} /> Chamar no WhatsApp
+            </a>
+            <a
+              href={TEL_LINK}
+              className="inline-flex items-center gap-2 text-lg font-bold tabular-nums underline-offset-4 hover:underline"
+            >
+              <Phone size={18} aria-hidden="true" /> {TELEFONE}
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <footer className="px-6 py-10">
+        <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-3 text-sm text-white/50 sm:flex-row">
+          <p><span className="wide font-black text-volt">EUDES</span> · Soluções elétricas</p>
+          <p>© {new Date().getFullYear()} Eudes Soluções Elétricas</p>
+        </div>
+      </footer>
+
+      <a
+        href={WHATSAPP}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Chamar o Eudes no WhatsApp"
+        className="fixed bottom-5 right-5 z-50 grid size-14 place-items-center rounded-full bg-volt text-ink ring-2 ring-ink shadow-lg shadow-black/40 transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+      >
+        <WhatsIcon size={28} />
+      </a>
+    </>
+  )
+}

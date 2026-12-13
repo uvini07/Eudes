@@ -1,0 +1,21 @@
+# dependências e build
+node_modules/
+dist/
+
+# logs
+*.log
+npm-debug.log*
+
+# ambiente e sistema
+.env
+.env.*
+.DS_Store
+Thumbs.db
+
+# configurações locais do editor / Claude
+.vscode/
+.idea/
+.claude/
+
+# cópia para upload manual
+para-o-github/
