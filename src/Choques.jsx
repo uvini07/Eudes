@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { loaderPronto } from './sinalLoader.js'
 
 // Fundo de choques elétricos: raios curtos que estalam nas laterais e somem.
 // Leve: um canvas só, pausa fora da tela e com a aba escondida, e não roda
@@ -55,7 +56,8 @@ export default function Choques({ className = '', atraso = 1300 }) {
     const ctx = canvas.getContext('2d')
     let w = 0, h = 0, raf = 0, visivel = true
     let choques = []
-    let proximo = performance.now() + atraso
+    let proximo = Infinity // só começa depois da tela de carregamento
+    loaderPronto.then(() => { proximo = performance.now() + atraso })
 
     const medir = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2)

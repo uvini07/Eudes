@@ -1,8 +1,23 @@
+import { useEffect, useState } from 'react'
 import { Phone } from 'lucide-react'
 import WhatsIcon from './WhatsIcon.jsx'
 import { TELEFONE, TEL_LINK, WHATSAPP } from './contato.js'
 
 export default function Contato() {
+  // Botão fixo só aparece depois do hero e some na faixa de contato,
+  // onde já tem o botão grande: assim não cobre os outros botões.
+  const [mostrar, setMostrar] = useState(false)
+  useEffect(() => {
+    const contato = document.getElementById('contato')
+    let naFaixa = false
+    const atualizar = () => setMostrar(window.scrollY > window.innerHeight * 0.75 && !naFaixa)
+    const io = new IntersectionObserver(([e]) => { naFaixa = e.isIntersecting; atualizar() })
+    io.observe(contato)
+    window.addEventListener('scroll', atualizar, { passive: true })
+    atualizar()
+    return () => { io.disconnect(); window.removeEventListener('scroll', atualizar) }
+  }, [])
+
   return (
     <>
       <section id="contato" className="bg-volt px-6 py-24 text-ink sm:py-28">
@@ -18,7 +33,7 @@ export default function Contato() {
               href={WHATSAPP}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex w-full max-w-sm items-center justify-center gap-2.5 rounded-md bg-[#25D366] px-8 py-4 font-bold text-ink shadow-[0_3px_0_rgb(0_0_0/0.3)] hover:bg-[#2ee07a] transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink sm:w-auto"
+              className="inline-flex w-full max-w-sm items-center justify-center gap-2.5 whitespace-nowrap rounded-md bg-[#25D366] px-6 sm:px-8 py-4 font-bold text-ink shadow-[0_3px_0_rgb(0_0_0/0.3)] hover:bg-[#2ee07a] transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink sm:w-auto"
             >
               <WhatsIcon size={22} /> Chamar no WhatsApp
             </a>
@@ -44,7 +59,9 @@ export default function Contato() {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chamar o Eudes no WhatsApp"
-        className="fixed bottom-5 right-5 z-50 grid size-14 place-items-center rounded-full bg-volt text-ink ring-2 ring-ink shadow-lg shadow-black/40 transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+        tabIndex={mostrar ? 0 : -1}
+        aria-hidden={!mostrar}
+        className={`fixed bottom-5 right-5 z-50 grid size-14 place-items-center rounded-full bg-volt text-ink ring-2 ring-ink shadow-lg shadow-black/40 transition-[transform,opacity] duration-300 hover:scale-105 ${mostrar ? 'opacity-100' : 'pointer-events-none translate-y-4 opacity-0'} focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white`}
       >
         <WhatsIcon size={28} />
       </a>

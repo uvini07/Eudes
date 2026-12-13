@@ -4,6 +4,7 @@ import { useGSAP } from '@gsap/react'
 import { Phone, Award, Zap, AirVent, ShieldCheck, ChevronDown } from 'lucide-react'
 import WhatsIcon from './WhatsIcon.jsx'
 import Choques from './Choques.jsx'
+import { loaderPronto } from './sinalLoader.js'
 import { TELEFONE, TEL_LINK, WHATSAPP } from './contato.js'
 
 gsap.registerPlugin(useGSAP)
@@ -31,7 +32,8 @@ export default function Hero() {
       const mm = gsap.matchMedia()
 
       mm.add('(prefers-reduced-motion: no-preference)', () => {
-        const tl = gsap.timeline({ defaults: { ease: 'power3.out' } })
+        const tl = gsap.timeline({ paused: true, defaults: { ease: 'power3.out' } })
+        loaderPronto.then(() => tl.play())
         tl.set('.h-glow', { autoAlpha: 0 })
           .from('.h-nav', { y: -16, autoAlpha: 0, duration: 0.5 })
           .from('.h-title', { y: 32, autoAlpha: 0, duration: 0.65 }, 0.1)
@@ -70,11 +72,11 @@ export default function Hero() {
       />
 
       <header className="h-nav mx-auto flex w-full max-w-6xl items-center justify-between px-6 py-6">
-        <a href="#" className="ml-2 text-xl text-volt" aria-label="Eudes, início"><span className="logo-stretch origin-left">EUDES</span></a>
-        <nav className="flex items-center gap-6 text-sm font-semibold">
+        <a href="#" className="ml-1 mr-8 shrink-0 text-lg text-volt sm:ml-2 sm:text-xl" aria-label="Eudes, início"><span className="logo-stretch origin-left">EUDES</span></a>
+        <nav className="flex min-w-0 items-center gap-6 text-sm font-semibold">
           <a href="#servicos" className="hidden text-white/70 hover:text-white sm:inline">Serviços</a>
           <a href="#contato" className="hidden text-white/70 hover:text-white sm:inline">Contato</a>
-          <a href={TEL_LINK} className="inline-flex items-center gap-2 rounded-full border border-white/15 px-4 py-2 tabular-nums hover:border-volt hover:text-volt">
+          <a href={TEL_LINK} className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-white/15 px-3 py-2 text-xs tabular-nums sm:gap-2 sm:px-4 sm:text-sm hover:border-volt hover:text-volt">
             <Phone size={15} aria-hidden="true" /> {TELEFONE}
           </a>
         </nav>
@@ -108,7 +110,7 @@ export default function Hero() {
             rel="noopener noreferrer"
             onMouseEnter={flicker}
             onFocus={flicker}
-            className="inline-flex w-full items-center justify-center gap-2.5 rounded-md bg-volt px-8 py-4 text-base font-bold text-ink shadow-[0_0_40px_rgb(255_208_0/0.25)] transition-[transform,box-shadow] duration-150 hover:-translate-y-0.5 hover:shadow-[0_0_56px_rgb(255_208_0/0.4)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white active:translate-y-0 sm:w-auto"
+            className="inline-flex w-full items-center justify-center gap-2.5 whitespace-nowrap rounded-md bg-volt px-6 py-4 text-base sm:px-8 font-bold text-ink shadow-[0_0_40px_rgb(255_208_0/0.25)] transition-[transform,box-shadow] duration-150 hover:-translate-y-0.5 hover:shadow-[0_0_56px_rgb(255_208_0/0.4)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white active:translate-y-0 sm:w-auto"
           >
             <WhatsIcon size={22} /> Chamar no WhatsApp
           </a>

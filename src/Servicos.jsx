@@ -45,7 +45,7 @@ function Carrossel({ itens, categoria }) {
       }}
     >
       <div
-        className="relative mx-auto h-[340px] max-w-4xl touch-pan-y select-none [perspective:1200px] sm:h-[360px]"
+        className="relative mx-auto h-[380px] max-w-4xl touch-pan-y select-none [perspective:1200px] sm:h-[360px]"
         onPointerDown={(e) => (toque.current = e.clientX)}
         onPointerUp={(e) => {
           if (toque.current == null) return
@@ -65,7 +65,7 @@ function Carrossel({ itens, categoria }) {
                 aria-hidden={!frente}
                 onClick={() => !frente && ir(i)}
                 style={estilo(off)}
-                className={`pointer-events-auto absolute left-1/2 top-0 flex h-full w-[78%] max-w-[380px] flex-col rounded-2xl border p-7 transition-[transform,filter,opacity] duration-500 ease-[cubic-bezier(.22,.8,.24,1)] motion-reduce:transition-none sm:p-8 ${
+                className={`pointer-events-auto absolute left-1/2 top-0 flex h-full w-[82%] max-w-[380px] flex-col rounded-2xl border p-6 transition-[transform,filter,opacity] duration-500 ease-[cubic-bezier(.22,.8,.24,1)] motion-reduce:transition-none sm:p-8 ${
                   frente ? 'border-volt/60 bg-[#141414]' : 'cursor-pointer border-white/10 bg-[#121212]'
                 }`}
               >
@@ -75,8 +75,8 @@ function Carrossel({ itens, categoria }) {
                   </span>
                   <span className="wide text-3xl font-black text-white/15 tabular-nums">{pad(i + 1)}</span>
                 </div>
-                <h3 className="mt-auto text-2xl font-bold leading-tight">{item.titulo}</h3>
-                <p className="mt-3 text-base leading-relaxed text-white/65">{item.texto}</p>
+                <h3 className="mt-auto text-xl font-bold leading-tight sm:text-2xl">{item.titulo}</h3>
+                <p className="mt-3 text-[15px] leading-relaxed text-white/65 sm:text-base">{item.texto}</p>
               </article>
             )
           })}
