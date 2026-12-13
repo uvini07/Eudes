@@ -51,7 +51,6 @@ export default function Choques({ className = '', atraso = 1300 }) {
   const ref = useRef(null)
 
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const canvas = ref.current
     const ctx = canvas.getContext('2d')
     let w = 0, h = 0, raf = 0, visivel = true

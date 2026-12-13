@@ -39,11 +39,6 @@ export default function Abas({ opcoes, valor, onChange, rotulo, className = '' }
     onChange(id)
 
     const pill = '.a-pill'
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      gsap.set(pill, { x: para.x, width: para.w })
-      return
-    }
-
     const indoDireita = para.x > de.x
     const inicio = Math.min(de.x, para.x)
     const fim = Math.max(de.x + de.w, para.x + para.w)

@@ -32,7 +32,7 @@ export default function Hero() {
     () => {
       const mm = gsap.matchMedia()
 
-      mm.add('(prefers-reduced-motion: no-preference)', () => {
+      mm.add('all', () => {
         const tl = gsap.timeline({ paused: true, defaults: { ease: 'power3.out' } })
         loaderPronto.then(() => tl.play())
         tl.set('.h-glow', { autoAlpha: 0 })
@@ -57,7 +57,6 @@ export default function Hero() {
   )
 
   const flicker = contextSafe(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     gsap.timeline()
       .to('.h-bolt', { autoAlpha: 0.4, duration: 0.05, ease: 'none' })
       .to('.h-bolt', { autoAlpha: 1, duration: 0.08, ease: 'none' })
@@ -134,7 +133,7 @@ export default function Hero() {
       </div>
 
       <a href="#servicos" aria-label="Rolar para os serviços" className="h-scroll absolute bottom-6 left-1/2 hidden -translate-x-1/2 text-white/40 hover:text-volt sm:block">
-        <ChevronDown size={26} className="animate-bounce motion-reduce:animate-none" aria-hidden="true" />
+        <ChevronDown size={26} className="animate-bounce" aria-hidden="true" />
       </a>
     </section>
   )

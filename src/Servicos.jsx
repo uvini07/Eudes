@@ -66,7 +66,7 @@ function Carrossel({ itens, categoria }) {
                 aria-hidden={!frente}
                 onClick={() => !frente && ir(i)}
                 style={estilo(off)}
-                className={`pointer-events-auto absolute left-1/2 top-0 flex h-full w-[82%] max-w-[380px] flex-col rounded-2xl border p-6 transition-[transform,filter,opacity] duration-500 ease-[cubic-bezier(.22,.8,.24,1)] motion-reduce:transition-none sm:p-8 ${
+                className={`pointer-events-auto absolute left-1/2 top-0 flex h-full w-[82%] max-w-[380px] flex-col rounded-2xl border p-6 transition-[transform,filter,opacity] duration-500 ease-[cubic-bezier(.22,.8,.24,1)] sm:p-8 ${
                   frente ? 'glass border-volt/50' : 'glass cursor-pointer border-white/10'
                 }`}
               >

@@ -37,13 +37,12 @@ export default function Loader() {
   useGSAP(
     () => {
       document.documentElement.style.overflow = 'hidden'
-      const reduzido = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
       const carregou = new Promise((r) =>
         document.readyState === 'complete' ? r() : window.addEventListener('load', r, { once: true }),
       )
       const fontes = document.fonts?.ready ?? Promise.resolve()
-      const minimo = new Promise((r) => setTimeout(r, reduzido ? 600 : TEMPO_MINIMO))
+      const minimo = new Promise((r) => setTimeout(r, TEMPO_MINIMO))
 
       let saiu = false
       const finalizar = () => {
@@ -61,16 +60,10 @@ export default function Loader() {
         setTimeout(finalizar, 900)
         gsap.to(root.current, {
           autoAlpha: 0,
-          duration: reduzido ? 0.2 : 0.55,
+          duration: 0.55,
           ease: 'power2.inOut',
           onComplete: finalizar,
         })
-      }
-
-      if (reduzido) {
-        gsap.set('.l-logo, .l-giro', { autoAlpha: 1 })
-        Promise.all([carregou, fontes, minimo]).then(sair)
-        return () => clearTimeout(seguranca)
       }
 
       const queda = root.current.querySelector('.l-queda')
@@ -141,7 +134,7 @@ export default function Loader() {
 
         {/* carregando: anel de raio girando */}
         <div className="l-giro mt-14 opacity-0">
-          <svg viewBox="0 0 60 60" className="size-14 animate-[spin_1.1s_linear_infinite] motion-reduce:animate-none" aria-hidden="true">
+          <svg viewBox="0 0 60 60" className="size-14 animate-[spin_1.1s_linear_infinite]" aria-hidden="true">
             <path d={ANEL} fill="none" stroke="rgb(255 208 0 / 0.15)" strokeWidth="2" strokeLinejoin="round" />
             <path d={ANEL} fill="none" stroke="#ffd000" strokeWidth="2.4" strokeLinejoin="round" strokeLinecap="round"
               pathLength="100" strokeDasharray="34 66" style={{ filter: 'drop-shadow(0 0 3px rgb(255 208 0 / 0.8))' }} />

@@ -24,7 +24,6 @@ function Opcao({ item, marcado, onToggle }) {
   const { contextSafe } = useGSAP({ scope: ref })
 
   const choque = contextSafe(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     gsap.timeline()
       .fromTo('.o-caixa', { scale: 0.6 }, { scale: 1.18, duration: 0.12, ease: 'power2.out' })
       .to('.o-caixa', { x: 2, duration: 0.03, repeat: 5, yoyo: true, ease: 'none' })
@@ -40,7 +39,6 @@ function Opcao({ item, marcado, onToggle }) {
   // para baixo e esfria, o raio racha em dois pedaços que caem, sobra uma
   // brasa e uma fumacinha sobe.
   const apagar = contextSafe(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     gsap.killTweensOf('.o-apaga, .o-caco, .o-brasa, .o-fumaca, .o-caixa')
     gsap.timeline()
       // 1. falha: pisca irregular e treme, como mau contato
