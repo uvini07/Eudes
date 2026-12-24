@@ -11,8 +11,8 @@ export default function App() {
     <Loader />
     <main>
       <Hero />
-      <Explodido />
       <Servicos />
+      <Explodido />
       <Orcamento />
       <Contato />
     </main>
